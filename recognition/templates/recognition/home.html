@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Attendance System</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: url("{% static 'recognition/img/bg_image.png' %}") no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+
+    .overlay-box {
+      background: rgba(0,0,0,0.65);
+      margin: 4rem auto;
+      padding: 3rem;
+      border-radius: 12px;
+      color: #fff;
+      max-width: 1200px;
+    }
+
+    .icon-box {
+      width: 240px;
+      height: 240px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .icon-box img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255,255,255,0.6);
+      border: 2px solid #fff;
+    }
+
+    .icon-title {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    a, a:hover {
+      color: inherit;
+      text-decoration: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="overlay-box text-center">
+
+  <h1 class="mb-5">Attendance System Using Face Recognition</h1>
+
+  <!-- ICON ROW -->
+  <div class="row justify-content-center">
+
+    <!-- ATTENDANCE IN -->
+    <div class="col-md-4 mb-5">
+      <a href="{% url 'mark-your-attendance' %}">
+        <div class="icon-box">
+          <img src="{% static 'recognition/img/enter.png' %}" alt="Attendance In">
+        </div>
+        <div class="icon-title">Mark Your Attendance - In</div>
+      </a>
+    </div>
+
+    <!-- ATTENDANCE OUT -->
+    <div class="col-md-4 mb-5">
+      <a href="{% url 'mark-your-attendance-out' %}">
+        <div class="icon-box">
+          <img src="{% static 'recognition/img/exit.png' %}" alt="Attendance Out">
+        </div>
+        <div class="icon-title">Mark Your Attendance - Out</div>
+      </a>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="col-md-4 mb-5">
+      <a href="{% url 'login' %}">
+        <div class="icon-box">
+          <img src="{% static 'recognition/img/login.png' %}" alt="Login">
+        </div>
+        <div class="icon-title">Log In</div>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} mt-3">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+</body>
+</html>
